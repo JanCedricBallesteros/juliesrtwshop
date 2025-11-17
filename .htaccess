@@ -1,0 +1,15 @@
+# Disable directory listing
+Options -Indexes
+
+# Protect environment files
+<Files ".env">
+  Require all denied
+</Files>
+
+# Block direct access to common config files if present
+<FilesMatch "^(composer\.(json|lock)|package\.json|package-lock\.json|yarn\.lock|phpunit\.xml|\.env\..*)$">
+  Require all denied
+</FilesMatch>
+
+# Set default index to home.php if index.php is missing
+DirectoryIndex index.php home.php
